@@ -8,12 +8,25 @@
 **Project folder:** `C:\webgis-lab\lab5`  
 **Repository:** https://github.com/megaorbits/webgis-lab5  
 
-### Application Endpoints
-- **Interactive Map:** http://127.0.0.1:8000/
-- **API Root:** http://127.0.0.1:8000/api/
-- **Districts API:** http://127.0.0.1:8000/api/districts/
-- **Facilities API:** http://127.0.0.1:8000/api/facilities/
-- **Django Admin:** http://127.0.0.1:8000/admin/  
+### Application Endpoints (Local GeoDjango Server)
+
+> **Note:** This GeoDjango + PostGIS application runs locally on `127.0.0.1:8000` (GitHub hosts the source code and report, not a live PostgreSQL/Django server). To open the local endpoints below, start the server first:
+> ```powershell
+> cd C:\webgis-lab\lab5
+> .\venv\Scripts\Activate.ps1
+> $env:WEBGIS_DB_PASSWORD = "postgres"
+> python manage.py runserver
+> ```
+
+| Feature | Local Endpoint (requires `runserver`) | Implementation File (GitHub) | Verification |
+| :--- | :--- | :--- | :--- |
+| **Interactive Map** | `http://127.0.0.1:8000/` | [districts/templates/districts/map.html](districts/templates/districts/map.html) | [Map Screenshot](extra%20api%20screenshots/interactive%20map%20.png) |
+| **API Root** | `http://127.0.0.1:8000/api/` | [webgis/urls.py](webgis/urls.py) | [API Root Screenshot](screenshots/02_api_root.png) |
+| **Districts API (Read-Only)** | `http://127.0.0.1:8000/api/districts/` | [districts/views.py](districts/views.py) / [districts/serializers.py](districts/serializers.py) | [Districts API Screenshot](extra%20api%20screenshots/districts%20api.png) |
+| **Districts Spatial & Attribute Filters** | `http://127.0.0.1:8000/api/districts/?province=Sindh` & `?in_bbox=74.0,31.2,74.7,31.8` | [districts/views.py](districts/views.py) | [Filter Screenshot](screenshots/03_spatial_filters.png) |
+| **Facilities API (GET / POST)** | `http://127.0.0.1:8000/api/facilities/` | [facilities/views.py](facilities/views.py) / [facilities/serializers.py](facilities/serializers.py) | [Facilities API Screenshot](extra%20api%20screenshots/facilities%20api.png) |
+| **Facilities 25 km Distance Filter** | `http://127.0.0.1:8000/api/facilities/?dist=25000&point=72.9906,33.6423` | [facilities/views.py](facilities/views.py) | [25 km Search Screenshot](screenshots/12_distance_search.png) |
+| **Django GIS Admin** | `http://127.0.0.1:8000/admin/` | [facilities/admin.py](facilities/admin.py) / [districts/admin.py](districts/admin.py) | [Admin Screenshot](screenshots/06_facility_admin.png) |
 
 ---
 
