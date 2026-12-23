@@ -19,11 +19,19 @@ if os.name == "nt":
     OSGEO4W = os.path.expandvars(
         r"%LOCALAPPDATA%\Programs\OSGeo4W"
     )
-    os.environ["OSGEO4W_ROOT"] = OSGEO4W
-    os.environ["GDAL_DATA"] = OSGEO4W + r"\share\gdal"
-    os.environ["PROJ_DATA"] = OSGEO4W + r"\share\proj"
-    os.environ["PROJ_LIB"] = OSGEO4W + r"\share\proj"
-    os.environ["PATH"] = OSGEO4W + r"\bin;" + os.environ["PATH"]
+    if os.path.isdir(OSGEO4W):
+        os.environ["OSGEO4W_ROOT"] = OSGEO4W
+        os.environ["GDAL_DATA"] = OSGEO4W + r"\share\gdal"
+        os.environ["PROJ_DATA"] = OSGEO4W + r"\share\proj"
+        os.environ["PROJ_LIB"] = OSGEO4W + r"\share\proj"
+        os.environ["PATH"] = OSGEO4W + r"\bin;" + os.environ["PATH"]
+    else:
+        pg_bin = r"C:\Program Files\PostgreSQL\18\bin"
+        if os.path.isdir(pg_bin):
+            os.add_dll_directory(pg_bin)
+            os.environ["PATH"] = pg_bin + ";" + os.environ["PATH"]
+            GDAL_LIBRARY_PATH = os.path.join(pg_bin, "libgdal-35.dll")
+            GEOS_LIBRARY_PATH = os.path.join(pg_bin, "libgeos_c.dll")
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
